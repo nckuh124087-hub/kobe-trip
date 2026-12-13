@@ -26,7 +26,7 @@ function renderShopping(){
  $("shopList").innerHTML=list.length?list.map(r=>'<div class="record"><div class="linkhead"><label style="display:flex;align-items:center;gap:9px"><input class="listtick" type="checkbox" data-shop-check="'+esc(r.id)+'" '+(r.bought?"checked":"")+'> <span '+(r.bought?'style="text-decoration:line-through;color:#84938f"':'')+'><b>'+esc(r.name)+'</b></span></label><b>'+ (r.estimate?money(r.estimate):"")+'</b></div><div class="record-note">'+esc(r.store||"不限店家")+' · '+esc(r.who||"兩人")+(r.memo?" · "+esc(r.memo):"")+'</div><div class="record-btns"><button type="button" data-shop-edit="'+esc(r.id)+'">編輯</button><button type="button" class="danger" data-delete="shopping" data-id="'+esc(r.id)+'">刪除</button></div></div>').join(""):'<p class="muted">還沒有購物清單，新增需要的衣服、藥妝或伴手禮。</p>';
 }
 function renderBookings(){
- let all=[{id:"fixedM",date:"2027-01-01",time:"13:30",title:"MOURIYA 總店（已預約）",where:"神戶三宮",kind:"餐廳",fixed:true}].concat(extra.bookings);
+ let all=[{id:"fixedM",date:"2027-01-01",time:"13:30",title:"MOURIYA 總店（已預約）",where:"神戶三宮",kind:"餐廳",fixed:true}, {id:"fixedC",date:"2027-01-02",time:"12:00",title:"Tonkatsu comocchi（已預約）",where:"神戶市中央區加納町4-10-3",kind:"餐廳",fixed:true}].concat(extra.bookings);
  $("bookingList").innerHTML=all.map(r=>'<div class="record"><div class="linkhead"><span class="record-title">'+esc(r.title)+'</span><span class="tag">'+esc(r.kind||"預約")+'</span></div><div class="record-note">'+esc(r.date||"日期待訂")+' '+esc(r.time||"")+' · '+esc(r.where||"地點待確認")+(r.memo?" · "+esc(r.memo):"")+'</div>'+(r.fixed?'<div class="record-note">已知固定行程；未儲存訂位編號。請以你持有的訂位通知為準。</div>':'<div class="record-btns"><button type="button" data-book-edit="'+esc(r.id)+'">編輯</button><button type="button" class="danger" data-delete="bookings" data-id="'+esc(r.id)+'">刪除</button></div>')+'</div>').join("");
 }
 const places=[
@@ -38,6 +38,7 @@ const places=[
  ["美利堅公園","Meriken Park Kobe"],
  ["神戶港塔","Kobe Port Tower"],
  ["北野異人館街","Kitano Ijinkan Kobe"],
+ ["Tonkatsu comocchi 炸豬排","Tonkatsu comocchi 4-10-3 Kanocho Kobe"],
  ["生田神社","Ikuta Shrine Kobe"],
  ["神戶大丸百貨","Daimaru Kobe"],
  ["神戶BAL無印良品","MUJI Kobe BAL"],
