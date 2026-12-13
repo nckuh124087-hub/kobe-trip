@@ -12,7 +12,7 @@ function store(){try{localStorage.setItem(EKEY,JSON.stringify(extra));}catch(e){
 const $=id=>document.getElementById(id);
 const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const yen=n=>(Number(n)||0).toLocaleString("ja-JP",{maximumFractionDigits:0});
-const money=(n,c)=>((c==="TWD"?"NT$":"¥")+yen(n));
+const money=n=>"¥"+yen(n);
 const newid=()=>String(Date.now())+Math.random().toString(36).slice(2,8);
 const dates=[["2026-12-31","12/31（四）"],["2027-01-01","1/1（五）"],["2027-01-02","1/2（六）"],["2027-01-03","1/3（日）"],["2027-01-04","1/4（一）"]];
 const dateOpts=()=>dates.map(d=>'<option value="'+d[0]+'">'+d[1]+"</option>").join("");
@@ -23,7 +23,7 @@ function deletion(which,id){if(!confirm("確定刪除這筆紀錄？"))return;ex
 function renderShopping(){
  let list=extra.shopping,done=list.filter(x=>x.bought).length;
  $("shopProgress").textContent=done+"/"+list.length+" 已買";
- $("shopList").innerHTML=list.length?list.map(r=>'<div class="record"><div class="linkhead"><label style="display:flex;align-items:center;gap:9px"><input class="listtick" type="checkbox" data-shop-check="'+esc(r.id)+'" '+(r.bought?"checked":"")+'> <span '+(r.bought?'style="text-decoration:line-through;color:#84938f"':'')+'><b>'+esc(r.name)+'</b></span></label><b>'+ (r.estimate?money(r.estimate,"JPY"):"")+'</b></div><div class="record-note">'+esc(r.store||"不限店家")+' · '+esc(r.who||"兩人")+(r.memo?" · "+esc(r.memo):"")+'</div><div class="record-btns"><button type="button" data-shop-edit="'+esc(r.id)+'">編輯</button><button type="button" class="danger" data-delete="shopping" data-id="'+esc(r.id)+'">刪除</button></div></div>').join(""):'<p class="muted">還沒有購物清單，新增需要的衣服、藥妝或伴手禮。</p>';
+ $("shopList").innerHTML=list.length?list.map(r=>'<div class="record"><div class="linkhead"><label style="display:flex;align-items:center;gap:9px"><input class="listtick" type="checkbox" data-shop-check="'+esc(r.id)+'" '+(r.bought?"checked":"")+'> <span '+(r.bought?'style="text-decoration:line-through;color:#84938f"':'')+'><b>'+esc(r.name)+'</b></span></label><b>'+ (r.estimate?money(r.estimate):"")+'</b></div><div class="record-note">'+esc(r.store||"不限店家")+' · '+esc(r.who||"兩人")+(r.memo?" · "+esc(r.memo):"")+'</div><div class="record-btns"><button type="button" data-shop-edit="'+esc(r.id)+'">編輯</button><button type="button" class="danger" data-delete="shopping" data-id="'+esc(r.id)+'">刪除</button></div></div>').join(""):'<p class="muted">還沒有購物清單，新增需要的衣服、藥妝或伴手禮。</p>';
 }
 function renderBookings(){
  let all=[{id:"fixedM",date:"2027-01-01",time:"13:30",title:"MOURIYA 總店（已預約）",where:"神戶三宮",kind:"餐廳",fixed:true}].concat(extra.bookings);
@@ -57,6 +57,12 @@ function countdown(){
  $("tripCountdownLabel").textContent=diff>0?"距離12/31抵達關西機場":"神戶旅行 2026/12/31～2027/1/4";
 }
 function rerender(){renderShopping();renderBookings();countdown();}
+function seedJewelry(){
+ if(extra.jewelrySeeded)return;
+ const products=[["ete／ete bijoux 飾品","神戶大丸百貨1F"],["agete 飾品","神戶阪急百貨1F"]];
+ for(const [name,storeName] of products){if(!extra.shopping.some(x=>x.name.toLowerCase().includes(name.split(" ")[0].toLowerCase()))) extra.shopping.push({id:newid(),name,store:storeName,who:"我",estimate:0,memo:"1/3 逛飾品；依現場新年營業狀況",bought:false});}
+ extra.jewelrySeeded=true;store();
+}
 function seedShopping(){
  if(extra.shoppingSeeded)return;
  const seed=[["發熱衣／保暖內搭","UNIQLO","兩人"],["冬季上衣／毛衣","GU／UNIQLO","兩人"],["長褲","GU／UNIQLO","兩人"],["護唇膏／保濕","藥妝店","兩人"],["日本零食","唐吉訶德","兩人"],["無印良品雜貨","神戶BAL","兩人"],["神戶伴手禮","大丸／阪急","兩人"]];
@@ -90,18 +96,17 @@ document.addEventListener("change",e=>{
 });
 function extraBackup(){
  const blob=new Blob([JSON.stringify({savedAt:new Date().toISOString(),extras:extra},null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="神戶旅行_記帳購物訂位_備份.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="神戶旅行_購物訂位_備份.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
 $("exportExtra").addEventListener("click",extraBackup);
 $("importExtra").addEventListener("change",async e=>{
  const f=e.target.files[0];if(!f)return;
  try{let obj=JSON.parse(await f.text());let x=obj.extras;
  if(!x||!Array.isArray(x.shopping)||!Array.isArray(x.bookings))throw Error("不是本網站工具的備份檔");
- if(!confirm("匯入會取代此瀏覽器的記帳、購物及訂位資料，確定嗎？"))return;
+ if(!confirm("匯入會取代此瀏覽器的購物及訂位資料，確定嗎？"))return;
  extra=Object.assign({},initial,x);delete extra.expenses;delete extra.names;delete extra.budgetJPY;store();rerender();alert("工具資料已還原。");
  }catch(err){alert("匯入失敗："+err.message);}finally{e.target.value="";}
 });
 $("bookingForm").elements.date.innerHTML='<option value="">未指定</option>'+dateOpts();
-$("expenseForm").elements.date.value="2026-12-31";
-renderNav();seedShopping();rerender();setInterval(countdown,60000);
+renderNav();seedShopping();seedJewelry();rerender();setInterval(countdown,60000);
 })();
