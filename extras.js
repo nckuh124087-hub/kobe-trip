@@ -38,6 +38,7 @@ const places=[
  ["美利堅公園","Meriken Park Kobe"],
  ["神戶港塔","Kobe Port Tower"],
  ["北野異人館街","Kitano Ijinkan Kobe"],
+ ["北野坂西村咖啡店","北野坂にしむら珈琲店 兵庫県神戸市中央区山本通2-1-20"],
  ["Tonkatsu comocchi 炸豬排","Tonkatsu comocchi 4-10-3 Kanocho Kobe"],
  ["生田神社","Ikuta Shrine Kobe"],
  ["神戶大丸百貨","Daimaru Kobe"],
