@@ -38,6 +38,9 @@ const places=[
  ["美利堅公園","Meriken Park Kobe"],
  ["神戶港塔","Kobe Port Tower"],
  ["北野異人館街","Kitano Ijinkan Kobe"],
+ ["Seria 三宮中心街店","Seria Sannomiya Center Gai 1-6-18 Kobe"],
+ ["3COINS 神戶店","3COINS Kobe 2-10-7 Sannomiyacho"],
+ ["大創 三宮中心街店","DAISO Sannomiya Center Gai 2-10-7 Kobe"],
  ["北野坂西村咖啡店","北野坂にしむら珈琲店 兵庫県神戸市中央区山本通2-1-20"],
  ["Tonkatsu comocchi 炸豬排","Tonkatsu comocchi 4-10-3 Kanocho Kobe"],
  ["生田神社","Ikuta Shrine Kobe"],
@@ -64,6 +67,13 @@ function seedJewelry(){
  const products=[["ete／ete bijoux 飾品","神戶大丸百貨1F"],["agete 飾品","神戶阪急百貨1F"]];
  for(const [name,storeName] of products){if(!extra.shopping.some(x=>x.name.toLowerCase().includes(name.split(" ")[0].toLowerCase()))) extra.shopping.push({id:newid(),name,store:storeName,who:"我",estimate:0,memo:"1/3 逛飾品；依現場新年營業狀況",bought:false});}
  extra.jewelrySeeded=true;store();
+}
+function seedVarietyStores(){
+ if(extra.varietyStoresSeeded)return;
+ for(const [name,storeName] of [["Seria 雜貨","Seria 三宮中心街店"],["3COINS 生活雜貨","3COINS 神戶店"],["大創旅行用品／文具","大創 三宮中心街店"]]){
+  if(!extra.shopping.some(x=>x.name===name))extra.shopping.push({id:newid(),name,store:storeName,who:"兩人",estimate:0,memo:"1/2下午｜先確認正月營業",bought:false});
+ }
+ extra.varietyStoresSeeded=true;store();
 }
 function seedShopping(){
  if(extra.shoppingSeeded)return;
@@ -110,5 +120,5 @@ $("importExtra").addEventListener("change",async e=>{
  }catch(err){alert("匯入失敗："+err.message);}finally{e.target.value="";}
 });
 $("bookingForm").elements.date.innerHTML='<option value="">未指定</option>'+dateOpts();
-renderNav();seedShopping();seedJewelry();rerender();setInterval(countdown,60000);
+renderNav();seedShopping();seedJewelry();seedVarietyStores();rerender();setInterval(countdown,60000);
 })();
