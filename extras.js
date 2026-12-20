@@ -47,6 +47,7 @@ const places=[
  ["Tonkatsu comocchi 炸豬排","Tonkatsu comocchi 4-10-3 Kanocho Kobe"],
  ["生田神社","Ikuta Shrine Kobe"],
  ["神戶大丸百貨","Daimaru Kobe"],
+ ["元町商店街1番街｜彈性備案","元町商店街1番街 ラ・ルーチェ 神戸 日本"],
  ["神戶BAL無印良品","MUJI Kobe BAL"],
  ["南京町中華街","Nankinmachi Kobe"],
  ["神戶阪急百貨","Kobe Hankyu"],
