@@ -30,7 +30,9 @@ function renderBookings(){
  $("bookingList").innerHTML=all.map(r=>'<div class="record"><div class="linkhead"><span class="record-title">'+esc(r.title)+'</span><span class="tag">'+esc(r.kind||"預約")+'</span></div><div class="record-note">'+esc(r.date||"日期待訂")+' '+esc(r.time||"")+' · '+esc(r.where||"地點待確認")+(r.memo?" · "+esc(r.memo):"")+'</div>'+(r.fixed?'<div class="record-note">已知固定行程；未儲存訂位編號。請以你持有的訂位通知為準。</div>':'<div class="record-btns"><button type="button" data-book-edit="'+esc(r.id)+'">編輯</button><button type="button" class="danger" data-delete="bookings" data-id="'+esc(r.id)+'">刪除</button></div>')+'</div>').join("");
 }
 const places=[
+ ["機場T2 Lawson午餐","Lawson Kansai International Airport Terminal 2 1F Japan"],
  ["飯店｜三宮PREMIER","Daiwa Roynet Hotel Kobe Sannomiya PREMIER Kobe"],
+ ["魚心三宮店｜晚餐候選","元祖ぶっち切り寿司 魚心 三宮店 北長狭通1-4-2 神戸"],
  ["GU 三宮","GU Sannomiya Kobe"],
  ["UNIQLO 神戶三宮","Uniqlo Kobe Sannomiya"],
  ["MOURIYA 總店","Mouriya Honten Kobe"],
